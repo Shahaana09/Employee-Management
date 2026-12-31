@@ -1,0 +1,50 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Profile</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <div class="container">
+        <h1>My Profile</h1>
+
+        <div class="profile-details">
+            <p><strong>Name:</strong> <span id="name"></span></p>
+            <p><strong>Email:</strong> <span id="email"></span></p>
+            <p><strong>Department:</strong> <span id="department"></span></p>
+            <p><strong>Designation:</strong> <span id="designation"></span></p>
+            <p><strong>Phone:</strong> <span id="phone"></span></p>
+            <!-- <div class="profile-details" id="profile-details"></div> -->
+        </div>
+
+        <br>
+        <a href="/dashboard.html" class="dashboard-btn">Back to Dashboard</a>
+    </div>
+
+    <script>
+        fetch("/profile")
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error("Unable to load profile");
+                }
+                return response.json();
+            })
+            .then(employee => {
+                document.getElementById("name").textContent = employee.name;
+                document.getElementById("email").textContent = employee.email;
+                document.getElementById("department").textContent = employee.department;
+                document.getElementById("designation").textContent = employee.designation;
+                document.getElementById("phone").textContent = employee.phone;
+            })
+            .catch(error => {
+                alert("Please login to view your profile.");
+                window.location.href = "/login.html";
+            });
+    </script>
+
+</body>
+</html>

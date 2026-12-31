@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Employee</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <div class="container">
+        <h1>Edit Employee</h1>
+
+        <form id="editForm">
+
+            <label>Name</label>
+            <input type="text" id="name" required>
+
+            <label>Email</label>
+            <input type="email" id="email" required>
+
+            <label>Department</label>
+            <input type="text" id="department" required>
+
+            <label>Designation</label>
+            <input type="text" id="designation" required>
+
+            <label>Phone</label>
+            <input type="tel" id="phone" required>
+
+            <button type="submit">Update Employee</button>
+
+        </form>
+
+        <a href="/employees.html" class="back-btn">Back to Employees</a>
+    </div>
+
+    <script>
+
+        const params = new URLSearchParams(window.location.search);
+        const id = params.get("id");
+
+        if (!id) {
+            alert("Employee ID is missing");
+            window.location.href = "/employees.html";
+        }
+
+        fetch("/employee/" + id)
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error("Employee not found");
+                }
+                return response.json();
+            })
+            .then(employee => {
+                document.getElementById("name").value = employee.name;
+                document.getElementById("email").value = employee.email;
+                document.getElementById("department").value = employee.department;
+                document.getElementById("designation").value = employee.designation;
+                document.getElementById("phone").value = employee.phone;
+            })
+            .catch(error => {
+                alert("Failed to load employee details");
+                console.error(error);
+            });
+
+        document.getElementById("editForm").addEventListener("submit", function (event) {
+
+            event.preventDefault();
+
+            const employee = {
+                name: document.getElementById("name").value,
+                email: document.getElementById("email").value,
+                department: document.getElementById("department").value,
+                designation: document.getElementById("designation").value,
+                phone: document.getElementById("phone").value
+            };
+
+            fetch("/update-employee/" + id, {
+                method: "PUT",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(employee)
+            })
+                .then(response => response.text())
+                .then(message => {
+                    alert(message);
+                    window.location.href = "/employees.html";
+                })
+                .catch(error => {
+                    alert("Failed to update employee");
+                    console.error(error);
+                });
+
+        });
+
+    </script>
+
+</body>
+
+</html>

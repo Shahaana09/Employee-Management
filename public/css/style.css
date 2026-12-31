@@ -1,0 +1,236 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: aliceblue;
+    margin: 10px;
+    overflow-x: hidden;
+}
+
+.container {
+    width: 90%;
+    max-width: 500px;
+    margin: 40px auto;
+    padding: 25px;
+    background-color: cornsilk;
+    border-radius: 25px;
+    box-shadow: 10px 0 10px #ccc;
+    box-sizing: border-box;
+    overflow-x: auto;
+}
+
+/* Form Container */
+.container--form {
+    max-width: 420px;
+}
+
+/* Wide Container */
+.container--wide {
+    max-width: 1200px;
+}
+
+/* Heading */
+h1 {
+    text-align: center;
+    color: #2563eb;
+}
+
+/* Labels */
+label {
+    display: block;
+    margin-top: 15px;
+    font-size: 16px;
+    color: #1e293b;
+    font-weight: 600;
+}
+
+/* Input Fields */
+input {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    box-sizing: border-box;
+}
+
+input:focus {
+    outline: none;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+/* General Buttons */
+button {
+    width: 100%;
+    margin-top: 20px;
+    padding: 12px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    cursor: pointer;
+    border-radius: 15px;
+}
+
+button:hover {
+    background: #b0c2f5;
+    color: black;
+}
+
+/* Dashboard Menu */
+.dashboard-menu {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+/* Dashboard Buttons */
+.dashboard-btn {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    max-width: 250px;
+    margin: 25px auto 0;
+    padding: 12px;
+    background: #2563eb;
+    color: white;
+    text-decoration: none;
+    text-align: center;
+    border-radius: 15px;
+    box-sizing: border-box;
+}
+
+.dashboard-btn:hover {
+    background: #b0c2f5;
+    color: black;
+}
+
+/* Welcome Message */
+#welcome {
+    text-align: center;
+}
+
+/* Profile Details */
+.profile-details {
+    display: grid;
+    grid-template-columns: minmax(115px, max-content) 1fr;
+    column-gap: 18px;
+    row-gap: 14px;
+    width: fit-content;
+    max-width: 100%;
+    margin: 25px auto;
+}
+
+.profile-details p {
+    display: contents;
+    margin: 0;
+}
+
+.profile-details strong {
+    text-align: left;
+    color: #0f172a;
+    white-space: nowrap;
+}
+
+.profile-details span {
+    text-align: left;
+    overflow-wrap: anywhere;
+}
+
+.profile-details+br {
+    display: none;
+}
+
+/* Employee Details Table */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    table-layout: auto;
+    background-color: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 10px #ccc;
+}
+
+th {
+    background-color: #2563eb;
+    color: white;
+    padding: 15px;
+    text-align: center;
+    white-space: nowrap;
+}
+
+td {
+    padding: 12px;
+    border-bottom: 1px solid #ddd;
+    color: #1e293b;
+    text-align: center;
+    white-space: nowrap;
+}
+
+tr:hover {
+    background-color: #eaf1ff;
+}
+
+/* Employee Action Buttons */
+td:last-child {
+    min-width: 150px;
+    white-space: nowrap;
+}
+
+/* Edit Button */
+.edit-btn {
+    width: auto;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 20px;
+    cursor: pointer;
+    margin: 4px;
+}
+
+.edit-btn:hover {
+    background-color: #0056b3;
+    color: white;
+}
+
+/* Delete Button */
+.delete-btn {
+    width: auto;
+    background-color: #dc3545;
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 20px;
+    cursor: pointer;
+    margin: 4px;
+}
+
+.delete-btn:hover {
+    background-color: #a71d2a;
+    color: white;
+}
+
+/* Back Buttons */
+.back-btn {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 220px;
+    margin: 30px auto;
+    padding: 12px;
+    background-color: #2563eb;
+    color: white;
+    text-decoration: none;
+    text-align: center;
+    border-radius: 15px;
+    box-sizing: border-box;
+}
+
+.back-btn:hover {
+    background-color: #b0c2f5;
+    color: black;
+}

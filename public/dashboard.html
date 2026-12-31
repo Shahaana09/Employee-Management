@@ -1,0 +1,44 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <div class="container">
+        <h1>Employee Dashboard</h1>
+
+        <h2 id="welcome">Welcome, Employee!</h2>
+
+        <div class="dashboard-menu">
+            <a href="/profile.html" class="dashboard-btn">View Profile</a>
+
+            <a href="/employees.html" class="dashboard-btn">Employee Details</a>
+
+            <a href="/logout" class="dashboard-btn">Logout</a>
+        </div>
+    </div>
+
+    <script>
+        fetch("/profile")
+            .then(response => {
+                if (!response.ok) {
+                    window.location.href = "/login.html";
+                    return;
+                }
+                return response.json();
+            })
+            .then(employee => {
+                if (employee) {
+                    document.getElementById("welcome").textContent =
+                        "Welcome, " + employee.name + "!";
+                }
+            });
+    </script>
+
+</body>
+</html>
